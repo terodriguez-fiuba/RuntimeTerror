@@ -1,0 +1,33 @@
+*.class
+*.jar
+bin/
+out/
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Salida del juego (BMP por paso, partida guardada y ranking). Solo se sube la partida de ejemplo.
+salida/*
+!salida/partida-de-ejemplo/
+
+# contexto local para la IA (no se sube)
+CLAUDE.md
+
+# notas personales para la defensa (no se suben)
+docs/defensa-mili.md
+docs/plan-tablero-y-celda.md
+para-dan.md
+
+
+#devolucion del profe
+RuntimeTerror-devolucion-entrega-intermedia.pdf
