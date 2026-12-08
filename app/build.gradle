@@ -1,0 +1,64 @@
+// ============================================================
+//  build.gradle — TP2 "La fuga de la mazmorra" (RuntimeTerror)
+//  Basado en el build.gradle del repo de la cátedra (gschmidt-cb100/cb100).
+// ============================================================
+
+plugins {
+    id 'application'   // ./gradlew run
+    id 'java'
+}
+
+// Java 25, la versión de la materia. El toolchain la baja si no está instalada.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Gson: lectura y escritura de JSON (configuración, partidas, ranking).
+    // Solo en las capas de borde.
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // JGraphT: el grafo que da el profe (https://github.com/jgrapht/jgrapht).
+    // Plano.comoGrafo(), el grafo del mundo en Mazmorra y Dijkstra en CaminoMinimo.
+    implementation 'org.jgrapht:jgrapht-core:1.5.2'
+
+    // Decodificador MP3 para javax.sound, lo usa SonidosDelJuego (bonus).
+    // Sin esto los WAV andan, pero los MP3 fallan con "formato no soportado".
+    runtimeOnly 'com.googlecode.soundlibs:mp3spi:1.9.5.4'
+
+    // JUnit 5
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly    'org.junit.platform:junit-platform-launcher'
+}
+
+// Los fuentes están en UTF-8 (tildes y eñes en los String).
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events "passed", "skipped", "failed" }
+}
+
+application {
+    mainClass = 'ar.uba.fi.cb100.runtimeterror.Main'
+
+    // Que la salida por consola salga en UTF-8 también en Windows.
+    applicationDefaultJvmArgs = ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8']
+}
+
+// ./gradlew run arranca por defecto en app/, pero configuracion.json y salida/ están en la raíz
+// del repo. Así las rutas relativas ("configuracion.json", "salida/paso-0001.bmp") funcionan
+// igual con Gradle que desde el IDE.
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+    standardInput = System.in   // para leer las teclas por consola
+}
